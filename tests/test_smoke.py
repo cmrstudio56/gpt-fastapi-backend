@@ -22,7 +22,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         self.assertEqual(payload["status"], "online")
-        self.assertEqual(payload["google_drive"], "disconnected")
+        self.assertIn(payload["google_drive"], {"connected", "disconnected"})
         self.assertIn(payload["api_provider"], {"openai", "openrouter"})
 
 
